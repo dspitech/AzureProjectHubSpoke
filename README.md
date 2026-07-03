@@ -1,4 +1,4 @@
-# 📜 Azure : Hub & Spoke Sécurisée
+# Azure : Hub & Spoke Sécurisée
 
 ![Azure](https://img.shields.io/badge/Cloud-Microsoft%20Azure-0089D6?style=flat&logo=microsoftazure)
 ![PowerShell](https://img.shields.io/badge/Automation-PowerShell-5391FE?style=flat&logo=powershell)
@@ -19,7 +19,7 @@
 
 ---
 
-## 🏗️ Architecture du projet
+## Architecture du projet
 
 ![Hub & Spoke](images/Architecture.png)
 
@@ -31,7 +31,7 @@ Cette architecture utilise un **VNet Hub** comme point central de sécurité et 
 
 ---
 
-## 🛠️ Configuration Initiale
+## Configuration Initiale
 
 Avant de commencer, ouvrez votre terminal PowerShell, connectez-vous à votre compte Azure (`az login`) et définissez les variables globales :
 
@@ -50,7 +50,7 @@ $AdminPass = "Enterprise@Secure2025!"
 
 ```
 
-## 🚀 Étapes de Déploiement 
+## Étapes de Déploiement 
 ### Étape 1 : Création du groupe de Ressources
 
 ```
@@ -244,7 +244,7 @@ $FW_IP = Read-Host "Veuillez entrer l'IP privée de l'Azure Firewall (ex: 10.0.2
 
 # Validation rapide pour s'assurer que l'IP n'est pas vide
 if (-not $FW_IP) {
-    Write-Host "❌ Erreur : L'adresse IP est obligatoire." -ForegroundColor Red
+    Write-Host "Erreur : L'adresse IP est obligatoire." -ForegroundColor Red
     return
 }
 
@@ -370,7 +370,7 @@ Cette configuration permet aux deux machines virtuelles de se détecter mutuelle
 
 ![Test Ping](images/ping.png)
 
-## 🧹 Nettoyage 
+## Nettoyage 
 
 ### Étape 14 : Suppression 
 
@@ -379,7 +379,7 @@ Exécutez cette commande pour supprimer tous les composants créés ci-dessus d'
 ```
 Write-Host "`n"
 Write-Host "==========================================================" -ForegroundColor Red
-Write-Host "⚠️  PROCÉDURE DE NETTOYAGE : SUPPRESSION DE L'INFRASTRUCTURE" -ForegroundColor Red
+Write-Host "PROCÉDURE DE NETTOYAGE : SUPPRESSION DE L'INFRASTRUCTURE" -ForegroundColor Red
 Write-Host "==========================================================" -ForegroundColor Red
 Write-Host "Groupe de ressources : $RG" -ForegroundColor White
 Write-Host "Statut : Suppression en cours, veuillez patienter..." -ForegroundColor Yellow
@@ -390,8 +390,8 @@ az group delete --name $RG --yes
 # Message de succès final
 Write-Host "`n"
 Write-Host "----------------------------------------------------------" -ForegroundColor Green
-Write-Host "✅ SUCCÈS : L'infrastructure a été supprimée avec succès." -ForegroundColor Green
-Write-Host "🚀 Toutes les ressources liées à $RG ont été nettoyées." -ForegroundColor Green
+Write-Host "SUCCÈS : L'infrastructure a été supprimée avec succès." -ForegroundColor Green
+Write-Host "Toutes les ressources liées à $RG ont été nettoyées." -ForegroundColor Green
 Write-Host "----------------------------------------------------------" -ForegroundColor Green
 
 
